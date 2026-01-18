@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Escape Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+    background-image: url('https://i.imgur.com/R0cPJsj.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.room { display: none; }
+.active { display: block; }
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+h2 { color: #c97c88; }
+p { color: #444; line-height: 1.5; }
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    background: #f4a6b8;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+button:hover { background: #e892a8; }
+input {
+    padding: 12px;
+    font-size: 16px;
+    width: 80%;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+img { max-width: 100%; border-radius: 14px; margin-top: 10px; }
+#gameCanvas { background: #87CEEB; display: block; margin: 20px auto; border-radius: 12px; }
+#loveLetter { display:none; margin-top:20px; color:#c97c88; animation: flyIn 2s forwards; }
+@keyframes flyIn{
+    0% {transform: translateY(-500px) rotate(-10deg); opacity:0;}
+    100% {transform: translateY(0) rotate(0deg); opacity:1;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ROOM 0: COVER -->
+<div class="room active" id="room0">
+  <img src="https://i.imgur.com/R0cPJsj.jpeg" alt="Entry Photo">
+  <p><em>A journey of faith, love, and growth.</em></p>
+  <button onclick="nextRoom(1)">Start</button>
+</div>
+
+<!-- ROOM 1 -->
+<div class="room" id="room1">
+  <h2>Our Beginning</h2>
+  <p>Where did our story first begin?</p>
+  <input id="answer1" placeholder="Your answer">
+  <button onclick="checkAnswer(1,'dave')">Unlock</button>
+</div>
+
+<!-- ROOM 2 -->
+<div class="room" id="room2">
+  <h2>God at the Center</h2>
+  <p>“Trust in the Lord with all your heart…” What book is this verse from?</p>
+  <input id="answer2" placeholder="Book name">
+  <button onclick="checkAnswer(2,'proverbs')">Unlock</button>
+</div>
+
+<!-- ROOM 3 -->
+<div class="room" id="room3">
+  <h2>Growing Together</h2>
+  <p>One word that describes us right now:</p>
+  <input id="answer3" placeholder="One word">
+  <button onclick="checkAnswer(3,'growing')">Unlock</button>
+</div>
+
+<!-- ROOM 4 -->
+<div class="room" id="room4">
+  <h2>Love</h2>
+  <p>“Love is patient, love is kind…” What chapter of Corinthians is this?</p>
+  <input id="answer4" placeholder="Chapter number">
+  <button onclick="checkAnswer(4,'13')">Final Unlock</button>
+</div>
+
+<!-- ROOM 5: Cookout -->
+<div class="room" id="room5">
+  <h2>Our Favorite Restaurant</h2>
+  <img src="https://via.placeholder.com/400x200.png?text=Cookout+Clipart" alt="Cookout">
+  <p>Our favorite place to eat together 🍔🥤</p>
+  <button onclick="nextRoom(6)">Next</button>
+</div>
+
+<!-- ROOM 6: Olivia Dean -->
+<div class="room" id="room6">
+  <h2>Our Favorite Artist</h2>
+  <img src="https://via.placeholder.com/400x200.png?text=Olivia+Dean+Clipart" alt="Olivia Dean">
+  <p>Current favorite artist: Olivia Dean 🎵</p>
+  <button onclick="nextRoom(7)">Next</button>
+</div>
+
+<!-- ROOM 7: Final Puzzle -->
+<div class="room" id="room7">
+  <h2>Final Puzzle</h2>
+  <p>Answer all 4 questions to unlock the last game:</p>
+  <p>1️⃣ What’s our favorite place to eat?</p>
+  <input id="final1" placeholder="Answer">
+  <p>2️⃣ What’s Melina’s happiest season?</p>
+  <input id="final2" placeholder="Answer">
+  <p>3️⃣ Current favorite artist?</p>
+  <input id="final3" placeholder="Answer">
+  <p>4️⃣ What’s Collin’s favorite dish?</p>
+  <input id="final4" placeholder="Answer">
+  <button onclick="checkFinalPuzzle()">Unlock Game</button>
+</div>
+
+<!-- ROOM 8: Flappy Bishan Dog Mini-Game -->
+<div class="room" id="room8">
+  <h2>Fly the Bishan Dog 🐶</h2>
+  <p>Fly through 15 obstacles to unlock the love letter!</p>
+  <canvas id="gameCanvas" width="400" height="500"></canvas>
+  <p>Score: <span id="score">0</span>/15</p>
+  <div id="loveLetter">
+    <h2>❤️ My Love Letter</h2>
+    <p>
+      My woman of God,<br><br>
+      I thank you for being so gracious with me, for your love, your kindness, and the way you reflect everything God teaches us about love. I love you in every season, when you’re anxious, when you’re sad, when you’re falling, and when you’re flying.<br><br>
+      You are fearfully and wonderfully made. God made you unique, intentional, and perfect in the way only He could. Melina, you are beautiful, graceful, and a source of peace to me.<br><br>
+      I want to bring that same peace to you. I love you, and I am always here for you.
+    </p>
+    <button onclick="nextRoom(9)">Next</button>
+  </div>
+</div>
+
+<!-- ROOM 9: The End -->
+<div class="room" id="room9">
+  <h2>🎉 The End 🎉</h2>
+  <p>Thank you for going on this journey with me!</p>
+</div>
+
+</div>
+
+<script>
+// ROOM NAVIGATION
+let activeRoom=0;
+function nextRoom(num){
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById('room'+num).classList.add('active');
+  activeRoom=num;
+}
+
+function checkAnswer(room,correct){
+  let input=document.getElementById('answer'+room).value.toLowerCase().trim();
+  if(input.includes(correct)){nextRoom(room+1);}
+  else {alert("Try again 💭");}
+}
+
+// FINAL PUZZLE
+function checkFinalPuzzle(){
+  let a1=document.getElementById('final1').value.toLowerCase().trim();
+  let a2=document.getElementById('final2').value.toLowerCase().trim();
+  let a3=document.getElementById('final3').value.toLowerCase().trim();
+  let a4=document.getElementById('final4').value.toLowerCase().trim();
+  if(a1.includes('cookout') && a2.includes('summer') && a3.includes('olivia dean') && a4.includes('sushi bake')){
+    nextRoom(8);
+    initGame();
+  } else {alert("Some answers are incorrect, try again! 💭");}
+}
+
+// FLAPPY BISHAN DOG GAME
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+let dog={x:50,y:250,width:40,height:40,dy:0};
+const gravity=0.6,jump=-10;
+let obstacles=[],score=0,gameInterval=null;
+const GAP_HEIGHT=180;
+const TARGET_SCORE=15;
+let letterUnlocked=false;
+
+function createObstacle(){
+    if(score<TARGET_SCORE){
+        let topHeight=Math.random()*100+100;
+        obstacles.push({x:canvas.width,y:0,width:50,height:topHeight,passed:false});
+        obstacles.push({x:canvas.width,y:topHeight+GAP_HEIGHT,width:50,height:canvas.height-topHeight-GAP_HEIGHT,passed:false});
+    }
+}
+
+function initGame(){
+    dog.y=250; dog.dy=0; obstacles=[]; score=0; letterUnlocked=false;
+    document.getElementById('score').textContent=score;
+    document.getElementById('loveLetter').style.display='none';
+    if(gameInterval) clearInterval(gameInterval);
+    gameInterval=setInterval(updateGame,20);
+    setInterval(function(){if(activeRoom===8) createObstacle();},1800);
+}
+
+// controls
+document.addEventListener("keydown",function(e){if(activeRoom===8) dog.dy=jump;});
+document.addEventListener("click",function(){if(activeRoom===8) dog.dy=jump;});
+
+function updateGame(){
+    ctx.fillStyle="#87CEEB"; ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    // draw dog
+    ctx.fillStyle="white";
+    ctx.beginPath(); ctx.arc(dog.x+dog.width/2,dog.y+dog.height/2,dog.width/2,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(dog.x+5,dog.y+5); ctx.lineTo(dog.x+15,dog.y-10); ctx.lineTo(dog.x+25,dog.y+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(dog.x+25,dog.y+5); ctx.lineTo(dog.x+35,dog.y-10); ctx.lineTo(dog.x+45,dog.y+5); ctx.fill();
+    ctx.fillStyle="black";
+    ctx.beginPath(); ctx.arc(dog.x+18,dog.y+18,3,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(dog.x+28,dog.y+18,3,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(dog.x+23,dog.y+25,4,0,Math.PI); ctx.stroke();
+
+    dog.dy+=gravity; dog.y+=dog.dy;
+
+    for(let i=0;i<obstacles.length;i++){
+        let obs=obstacles[i]; obs.x-=3;
+        ctx.fillStyle="pink"; ctx.fillRect(obs.x,obs.y,obs.width,obs.height);
+        if(dog.x+dog.width>obs.x && dog.x<obs.x+obs.width && dog.y+dog.height>obs.y && dog.y<obs.y+obs.height){ resetGame(); return;}
+        if(!obs.passed && obs.x+obs.width<dog.x && score<TARGET_SCORE){ obs.passed=true; score++; document.getElementById('score').textContent=score;}
+    }
+
+    if(dog.y+dog.height>canvas.height || dog.y<0){resetGame(); return;}
+
+    if(score>=TARGET_SCORE && !letterUnlocked){
+        letterUnlocked=true;
+        document.getElementById('loveLetter').style.display='block';
+        confetti();
+    }
+}
+
+function resetGame(){dog.y=250; dog.dy=0; obstacles=[]; score=0; document.getElementById('score').textContent=score; letterUnlocked=false;}
+
+function confetti(){ for(let i=0;i<100;i++){ let c=document.createElement('div'); c.textContent='💖'; c.style.position='fixed'; c.style.fontSize=(Math.random()*20+10)+'px'; c.style.left=Math.random()*window.innerWidth+'px'; c.style.top='-50px'; c.style.opacity=Math.random(); c.style.zIndex=9999; document.body.appendChild(c); let t=0; let id=setInterval(function(){t+=5; c.style.top=t+'px'; if(t>window.innerHeight){c.remove(); clearInterval(id);}},20); } }
+
+const observer=new MutationObserver(()=>{if(activeRoom===8)initGame();});
+observer.observe(document.getElementById('room8'),{attributes:true,attributeFilter:['class']});
+</script>
+</body>
+</html>
